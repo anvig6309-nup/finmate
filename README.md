@@ -1,118 +1,179 @@
- 🪙 FINMATE: The "Pocket CA"
-### *An Intelligent, Proactive Personal Financial Manager & Decision Support System*
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg?logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.100%2B-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![SQLite](https://img.shields.io/badge/Database-SQLite-003B57.svg?logo=sqlite&logoColor=white)](https://sqlite.org)
-[![Chart.js](https://img.shields.io/badge/UI-Chart.js%20%7C%20Dark%20Theme-FF6384.svg?logo=chartdotjs&logoColor=white)](https://www.chartjs.org/)
-[![Status](https://img.shields.io/badge/Status-Active%20Development-success.svg)]()
-[![License](https://img.shields.io/badge/License-MIT-green.svg)]()
----
-> **"Traditional finance trackers ask: *'Where did my money go?'***  
-> **FinMate empowers you to ask: *'How should I use my money next?'"***
-**FinMate** is an intelligent personal finance manager and digital "Pocket Chartered Accountant (CA)" designed to solve the cognitive and behavioral challenges of personal finance. Rather than just recording historical transactions retrospectively, FinMate pairs **behavioral economics (Nudge Theory)**, **forward-looking predictive cash-flow forecasting**, and **interactive decision simulators** to guide users *before* they spend.
----
-## 📑 Table of Contents
-- [Why FinMate?](#-why-finmate)
-- [Psychological & Behavioral Foundation](#-psychological--behavioral-foundation)
-- [Comprehensive Feature Showcase](#-comprehensive-feature-showcase)
-  - [1. "Can I Afford This?" (Affordability Checker)](#1--can-i-afford-this-real-time-affordability-checker)
-  - [2. "What-If" Scenario Simulator & Time Machine](#2--what-if-scenario-simulator--time-machine)
-  - [3. Predictive Cash-Flow Engine & Shortage Forecast](#3--predictive-cash-flow-engine--shortage-forecast)
-  - [4. Smart 50/30/20 Budget Planner & Burn-Rate Tracker](#4--smart-503020-budget-planner--burn-rate-tracker)
-  - [5. Milestone-Based Goal Locker & Pacing Engine](#5--milestone-based-goal-locker--pacing-engine)
-  - [6. Gamified Habit Formation & Behavioral Nudges](#6--gamified-habit-formation--behavioral-nudges)
-  - [7. Interactive Visual Fintech Dashboard](#7--interactive-visual-fintech-dashboard)
-  - [8. India-Specific & Regional Roadmap](#8--india-specific--regional-roadmap)
-- [Competitive Matrix: FinMate vs. Traditional Apps](#-competitive-matrix)
-- [System Architecture](#-system-architecture)
-- [Tech Stack](#-tech-stack)
-- [Project Directory Structure](#-project-directory-structure)
-- [Quick Start & Setup Guide](#-quick-start--setup-guide)
-- [API Endpoints Overview](#-api-endpoints-overview)
-- [Research & Academic Attribution](#-research--academic-attribution)
-## 5. 🎯 Milestone-Based Goal Locker & Pacing Engine
-* **Goal Setting with Deadlines**: Create defined milestones (e.g., *"Emergency Fund - ₹50,000"*, *"Goa Trip - ₹20,000"*).
-* **Automated Monthly Requirement**: Computes required savings velocity:
-  $$\text{Monthly Needed} = \frac{\text{Target Amount} - \text{Saved Amount}}{\text{Months Remaining}}$$
-* **Capital Protection**: When you contribute funds to a goal, FinMate marks the amount as locked capital. This ensures that money committed to long-term goals is never shown as safe-to-spend for impulse purchases.
----
-### 6. 🎮 Gamified Habit Formation & Behavioral Nudges
-* **Streaks & Consistency**: Encourages daily budget adherence and healthy logging streaks.
-* **Positive Reinforcement**: Celebration milestones when reaching 25%, 50%, 75%, and 100% of saving targets.
-* **Contextual Nudges**: Smart alerts when spending velocity exceeds historical averages.
----
-### 7. 💻 Interactive Visual Fintech Dashboard
-FinMate comes with a responsive, dark-mode visual interface (`visual.html`) built with **Chart.js**:
-* 📈 **Spending Breakdown Doughnut Chart**: Instant visual understanding of your expense distribution.
-* 📊 **Budget vs. Actual Spent Bar Chart**: Visual comparison of budget limits against current burn per category.
-* ⚡ **Live Key Performance Indicators (KPIs)**:
-  * Available Funds
-  * Monthly Inflow & Outflow
-  * Safe Daily Spend
-* 🎯 **Live Goal Progress Bars**: Interactive progress bars with one-click fund contribution.
-* 📝 **Real-Time Transaction Feed**: Quick-entry form for rapid income and expense recording.
----Transaction Logging** | ✅ (Reactive / SMS based) | ✅ (Manual) | ✅ Real-time & Automated |
-| **Where Did My Money Go?** | ✅ Yes | ✅ Yes | ✅ Comprehensive |
-| **"Can I Afford This?" Checker** | ❌ No | ❌ No | ✅ **Yes (Instant Verdict)** |
-| **"What-If" Scenario Simulator** | ❌ No | ❌ No | ✅ **Yes (Interactive Sandbox)** |
-| **Forward Cash-Flow Forecasting**| ❌ No | ❌ No | ✅ **Yes (30-90 Day Timeline)** |
-| **Safe Daily Spend Metric** | ❌ No | ❌ No | ✅ **Yes (Auto-updating)** |
-| **Goal Protection Mechanism** | ⚠️ Partial (Isolated) | ⚠️ Manual allocation | ✅ **Yes (Deducted from Safe Pool)** |
-| **Behavioral Nudge Engine** | ❌ Generic Ads / Loans | ❌ Basic | ✅ **Yes (Nudge Theory Rooted)** |
-| **Privacy & Local Ownership** | ❌ Cloud Synced / Ad-Driven | ⚠️ Proprietary Cloud | ✅ **Yes (Local-first / Transparent)** |
----
-## 🏗️ System Architecture
+<div align="center">
+
+# FinMate — The "Pocket CA"
+**A proactive, decision-first personal finance manager built with FastAPI, SQLite, and Chart.js.**
+
+
+[![Live Demo](https://img.shields.io/badge/Live%20App-finmate--znpp.onrender.com-46E3B7?style=for-the-badge&logo=render&logoColor=0b1020)](https://finmate-znpp.onrender.com)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://sqlite.org)
+[![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white)](https://www.sqlalchemy.org/)
+[![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white)](https://www.chartjs.org/)
+[![Auth](https://img.shields.io/badge/Auth-JWT%20%2B%20Bcrypt-6c8cff?style=for-the-badge)](#)
+[![Live Demo](https://img.shields.io/badge/Live%20App-finmate--znpp.onrender.com-46E3B7?style=for-the-badge&logo=render&logoColor=0b1020)](https://finmate-znpp.onrender.com)
+
+*Traditional finance apps tell you **where your money went**.*  
+*FinMate helps you decide **how much you can safely spend next**.*
+
+</div>
+## What Is FinMate?
+Most expense trackers are passive logbooks—you only notice overspending after your balance hits zero. **FinMate** works like a digital **Pocket Chartered Accountant (CA)**: it combines expense tracking, **50/30/20** budgeting, **goal locking**, and **forward-looking cash-flow math** into one lightweight app.
+
+### At a Glance
+
+| Module | What It Does |
+| :--- | :--- |
+| **Live Dashboard** | Shows available funds, monthly income vs. spending, safe daily spend, and recent transactions in a dark-mode UI (`visual.html`). |
+| **50/30/20 Budget Planner** | Splits monthly income into **50% Needs / 30% Wants / 20% Savings**, flags categories (`ok`, `warning` >= 80%, `over`), and computes your safe daily limit. |
+| **Goal Locker** | Tracks target savings goals with deadlines, calculates monthly savings needed, and moves contributed funds out of your spendable balance. |
+| **Decision & Forecast Engine** | Projects your daily balance 30 days ahead (`forecast`) and checks if a purchase is safe before you buy (`affordability`). |
+| **1-Click Demo Mode** | Populates sample salary, category budgets, transactions, and a *Goa trip* goal so you can explore the charts immediately. |
+## How the Decision Engine Works
+
+FinMate's analytical core lives in [`logic.py`](backend%20finmate/logic.py) and answers two everyday questions simply:
+### 1. "Can I Afford This?" (`affordability`)
+```text
+Safe To Spend = Available Balance - Upcoming Bills - Locked Goal Reserves
+```
+| Purchase Price vs. Safe Pool | Verdict | Meaning |
+| `<= 50%` of Safe To Spend | `comfortable` | Safe to buy without hurting bills or goals |
+| `50% – 100%` of Safe To Spend | `possible_but_tight` | Affordable, but leaves little breathing room |
+| `> 100%` of Safe To Spend | `not_recommended` | Cuts into upcoming bills or saved goals |
+### 2. "Will I Run Out of Cash?" (`forecast`)
+Simulates your balance day-by-day for the next **30 days**:
+```text
+Balance(day) = Balance(day - 1) - Avg Daily Spend - Bills Due + Expected Income + What-If Events
+```
+If your projected balance dips below `0`, FinMate flags the **exact `first_negative_date`** so you can adjust spending early.
+## Architecture
+
 ```mermaid
-flowchart TD
-    subgraph UI ["Frontend / Presentation Layer"]
-        A[Modern Dark Dashboard visual.html]
-        B[Chart.js Visualizations: Pie & Bar]
-        C[Affordability & What-If Controls]
+flowchart 
+LR
+    
+UI
+["
+Dark Dashboard (visual.html
+ + Chart.js
+)"]
+ -->|REST + JWT Bearer| API["FastAPI Backend"]
+   subgraph 
+API
+ ["FastAPI 
+Layer
+s
+"]
+        
+Auth
+["auth.py (JWT 
+& 
+Bcrypt
+)"]
+        
+Core
+["routes_core.py (Funds, Categories, Dashboard)"]
+        
+Planner
+["routes_planner.py (50/30/20
+,
+ 
+Goals
+, 
+Demo Seed
+)"]
+        Engine["logic.py (Forecast & Affordability)"]
     end
-    subgraph API ["FastAPI Application Layer"]
-        D[auth.py: JWT Auth & User Sessions]
-        E[routes_core.py: Funds, Categories, Dashboard]
-        F[routes_planner.py: 50/30/20 Budget, Goals, Demo Seeder]
-        G[logic.py: Mathematical Forecast & Affordability Engine]
-    end
-    subgraph Data ["Data & Persistence Layer"]
-        H[(SQLite Database finmate.db)]
-        I[models.py: SQLAlchemy Models]
-    end
-    A <-->|REST API JSON + Bearer Token| API
-    B <-->|Render Data| API
-    C <-->|Query Scenarios| G
-    API <-->|SQLAlchemy ORM| I
-     I <-->|Store / Query| H
-| `POST` | `/auth/login` | Authenticate and obtain JWT access token |
-| `GET` | `/me` | Get current user profile and onboarding status |
-| `POST` | `/onboarding` | Save monthly income & baseline starting funds |
-| `GET` | `/funds` | Retrieve starting funds and calculated available balance |
-| `GET` | `/categories` | Fetch active user categories and monthly limits |
-| `POST` | `/categories` | Update category list and budget thresholds |
-| `GET` | `/dashboard` | Aggregated dashboard: funds, monthly stats, category totals, recent history |
-| `GET` | `/budget/plan` | 50/30/20 rule breakdown based on monthly income |
-| `GET` | `/budget/status` | Real-time budget consumption, status flags (`ok`/`warning`/`over`), and safe daily spend |
-| `GET` | `/goals` | List all active savings goals with progress % and monthly required savings |
-| `POST` | `/goals` | Create a new target-oriented savings goal |
-| `POST` | `/goals/{id}/contribute`| Deposit funds into a goal (transfers money to locked savings) |
-| `POST` | `/demo/seed` | Seed realistic demo transactions, categories, and goals |
-Interactive Swagger documentation is available out of the box at **`http://127.0.0.1:8000/docs`**.
+    
+    
+Core --> ORM
+["models.py 
++ database.py 
+(SQLAlchemy
+)"]
+    Planner --> ORM
+    
+ORM --> DB
+[("SQLite 
+(finmate.db)")]
+```
 ---
-## 🎓 Research & Academic Attribution
-FinMate was conceptualized as a research-backed initiative bridging behavioral finance and AI-driven decision support systems:
-* **Title**: *FinMate: An Intelligent Personal Financial Manager — The "Pocket CA"*
-* **Researchers**: Anvi Gupta, Bhoomi Agrawal, Anvi Singh Chauhan
-* **Faculty Advisor**: Ms. Meenakshi Jalandra
-* **Core Academic Domains**: Behavioral Economics (Nudge Theory), Machine Learning in FinTech, Decision Support Systems (DSS), Financial Gamification.
-### Key References
-1. **R. H. Thaler and C. R. Sunstein**, *Nudge: Improving Decisions About Health, Wealth, and Happiness*. Yale University Press, 2008.
-2. **S. Gupta and P. Arora**, *"Personal Finance Management Applications: A Comparative Study,"* *International Journal of Information Management*, vol. 57, pp. 102–118, 2021.
-3. **A. Jain and R. Kumar**, *"AI-Driven Financial Advisory Systems: A Review,"* *Journal of Financial Technology Research*, vol. 12, no. 3, pp. 45–59, 2020.
-4. **J. Hamari, J. Koivisto, and H. Sarsa**, *"Does Gamification Work? A Literature Review of Empirical Studies on Gamification,"* in *Proc. 47th Hawaii Int. Conf. System Sciences (HICSS)*, 2014.
-5. **D. J. Power**, *Decision Support Systems: Concepts and Resources for Managers*. Greenwood Publishing Group, 2002.
+
+## Tech Stack
+| Layer | Technology |
+| :--- | :--- |
+| **Backend** | Python 3.10+, FastAPI, Uvicorn |
+| **Database & ORM** | SQLite, SQLAlchemy |
+| **Validation** | Pydantic |
+| **Security** | JWT (`python-jose`), Bcrypt (`passlib`) |
+| **Frontend** | HTML5, CSS3, Vanilla JS, Chart.js 4.4 |
 ---
-<p align="center">
-  <b>Built with ❤️ by the FinMate Team</b><br>
-  <i>Empowering students and young professionals toward proactive financial freedom.</i>
-</p>
+
+## Project Structure
+```text
+finmate/
+├── README.md                      # Project documentation
+├── requirements.txt               # Python dependencies
+├── .gitignore                     # Ignores cache, local DB, and env files
+├── FinMate_IEEE_Format-1.docx     # Academic research paper (IEEE format)
+├── synopsis                       # Project synopsis (PDF)
+└── backend finmate/
+   ├── main.py                    # FastAPI app entry point
+   ├── auth.py                    # JWT creation, verification &  bcrypt hashing
+   ├── database.py                # SQLAlchemy engine & session dependency
+   ├── models.py                  # ORM models: User, Transaction, UserCategory, Goal
+   ├── routes_core.py             # Profile,onboarding, funds, categories, dashboard
+   ├── routes_planner.py          # 50/30/20 budget, goals & demo data seeder
+   ├── logic.py                   # Cash-flow forecast & affordability algorithms
+   └── visual.html                # Interactive dark-theme Chart.js dashboard
+```
+---
+##  Live Demo & Quick Start
+Try FinMate directly in your browser without local setup:
+- **Live App:** [https://finmate-znpp.onrender.com](https://finmate-znpp.onrender.com)
+- **Live API Docs:** [https://finmate-znpp.onrender.com/docs](https://finmate-znpp.onrender.com/docs)
+### Run Locally
+#### 1. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+#### 2. Start the Backend Server
+```bash
+cd "backend finmate"
+uvicorn main:app --reload --port 8000
+```
+ API Base URL: `http://127.0.0.1:8000`
+- Interactive Swagger Docs: `http://127.0.0.1:8000/docs`
+#### 3. Launch the Visual Dashboard
+Open `backend finmate/visual.html` in your browser (or serve it via FastAPI / `python -m http.server 3000`), create an account, and click **"Load demo data"** to populate charts and goals instantly.
+> **Security Note:** Before deploying, move `SECRET_KEY` in `auth.py` into an environment variable instead of using the development placeholder.
+<details>
+<summary><b>Click to expand implemented routes</b></summary>
+### Core & Onboarding (`routes_core.py`)
+| Method | Endpoint | Purpose |
+| :--- | :--- | :--- |
+| `GET` | `/me` | Get logged-in user profile & onboarding state |
+| `POST` | `/onboarding` | Save monthly income & starting funds |
+| `GET` | `/funds` | Get starting funds & calculated available balance |
+| `PUT` | `/funds` | Update baseline starting funds |
+| `GET` | `/categories/defaults` | List default expense/saving categories |
+| `GET` | `/categories` | Get user's active categories & monthly limits |
+| `POST` | `/categories` | Save/replace user category limits |
+| `GET` | `/dashboard` | Fetch balance, monthly totals, category spend & 5 recent txns |
+### Budget, Goals & Demo (`routes_planner.py`)
+| Method | Endpoint | Purpose |
+| :--- | :--- | :--- |
+| `GET` | `/budget/plan` | Calculate 50/30/20 split from monthly income |
+| `GET` | `/budget/status` | Per-category usage (`ok`/`warning`/`over`) & `safe_daily_spend` |
+| `POST` | `/goals` | Create a new savings goal with optional deadline |
+| `GET` | `/goals` | List goals with `%` progress & monthly saving target |
+| `POST` | `/goals/{goal_id}/contribute` | Add funds to a goal (locks money from available balance) |
+| `POST` | `/demo/seed` | Seed sample income, expenses, budgets & a Goa trip goal |
+</details>
+---
+
+## Research & Team
+conceptualized from the IEEE research paper *"FinMate: An Intelligent Personal Financial Manager — The 'Pocket CA'"*:
+- **Authors:** Anvi Gupta, Bhoomi Agrawal, Anvi Singh Chauhan
+- **Faculty Advisor:** Ms. Meenakshi Jalandra
+- **Domains:** Behavioral Finance (Nudge Theory), Cash-Flow Forecasting, Decision Support Systems (DSS)
